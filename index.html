@@ -139,7 +139,13 @@ dialog::backdrop{background:rgba(10,12,18,.55)}
 .lks{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .lk{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;font-size:15px}
 .lk:hover{background:var(--act);color:#fff}
-.db h4{font-size:16px;margin:28px 0 0;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.pr{padding:0 clamp(20px,4vw,40px) clamp(24px,4vw,40px)}
+.prg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:14px;margin-top:14px}
+.prg figure{margin:0}
+.prg img,.prg video,.ph0{width:100%;aspect-ratio:4/3;border-radius:10px;display:block;object-fit:cover;background:#000}
+.ph0{display:grid;place-items:center;border:2px dashed var(--line);background:var(--panel);color:var(--sub);font-size:14px}
+.prg figcaption{font-size:14px;margin-top:6px}
+.pr h4,.db h4{font-size:16px;margin:28px 0 0;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .db ul{margin:10px 0 0}
 .db dl ul{margin:0;padding-left:1.1em}
 .db dl{background:var(--panel);border-radius:12px;padding:20px;gap:16px}
@@ -254,6 +260,8 @@ const WORKS=[
  {cat:'Making',title:'α-CRANE',meta:'関数×クレーンゲーム',img:'images/alpha-crane.jpg',
   svg:SH+'<rect x="92" y="26" width="116" height="208" rx="12" style="fill:var(--inh)"/><rect x="92" y="26" width="116" height="20" rx="10" fill="#fff" opacity=".25"/><rect x="104" y="50" width="92" height="112" rx="5" fill="#eef3ff"/><path d="M108 70 Q150 200 192 70" fill="none" style="stroke:var(--act)" stroke-width="3" stroke-dasharray="5 5"/><path d="M150 50v34m-10 0h20l-4 12m-12-12-4 12" fill="none" stroke="#3a3d48" stroke-width="3" stroke-linecap="round"/><circle cx="122" cy="150" r="9" fill="#ffc94a"/><circle cx="140" cy="153" r="7" style="fill:var(--act)"/><circle cx="178" cy="150" r="9" fill="#7fd4b3"/><rect x="104" y="172" width="92" height="50" rx="5" fill="#fff"/><text x="114" y="192" font-family="Space Grotesk" font-weight="700" font-size="12" fill="#22242c">y=ax²+bx+c</text><circle cx="120" cy="208" r="6" style="fill:var(--act)"/><circle cx="138" cy="208" r="6" fill="#ffc94a"/><circle cx="156" cy="208" r="6" fill="#7fd4b3"/>',
   sum:'「考えて、試して、分かる感覚を掴む」という数学の思考プロセスを体験できるゲーム。',
+  /* 制作過程の写真：1つ目に画像のパス（例 'images/process1.jpg'）、2つ目に説明を書く。パスが空の間は枠だけ表示される */
+  steps:[['images/process1.jpg','①紙で仕組みの確認'],['images/process2.jpg','②3Dプリンタでパーツの出力'],['images/process3.jpg','③サーボモーターを連結'],['images/process4.mp4','④動作テスト']],
   secs:[['目的・ターゲット',['目的：数学に苦手意識を持つ学生を減らしたい','ターゲット：小中学生']],
    ['コンセプト','宇宙を舞台に式でロケットを星へ飛ばすゲーム'],
    ['プロセス',['プレイヤーは座標平面に見立てた空間上の景品を狙い「どんな式なら景品の位置を通るか」を考えて入力する。','クレーンは入力した式の軌道どおりに動くため、自分の考えた式が景品に届くかどうかを見て確かめられる。','思考（式を考える）→実践（入力して動かす）→理解（軌道を見て納得する）というサイクルを遊びの中で自然に繰り返せる体験を提供する。']],
@@ -276,15 +284,15 @@ const WORKS=[
   period:'2026年12月〜（制作中）',tools:'生成AI（バイブコーディング）、HTML、CSS、JavaScript、GitHub Pages',
   process:['AIと対話しながらコードを書く「バイブコーディング」で制作した','先にデザインと機能をすり合わせてから実装に入った','入力内容をJSONでバックアップできるようにした'],
   result:['']},
- {cat:'Craft',title:'CAD',meta:'3Dプリンタ×編み物',img:'images/3dprint.jpg',gallery:['images/cherry.jpg'],
+ {cat:'Craft',title:'CAD',meta:'3Dプリンタ×編み物',img:'images/cad-print.jpg',steps:[['images/cad1.jpg','①CADで設計'],['images/cad2.jpg','②3Dプリンタで出力'],['images/cad3.jpg','③さくらんぼ(3Dプリンタ×編み物)']],
   svg:SH+'<circle cx="138" cy="130" r="76" style="fill:var(--inh)"/><circle cx="138" cy="130" r="76" fill="url(#hl)"/><defs><radialGradient id="hl" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><g fill="none" stroke="#fff" stroke-width="3" opacity=".85"><path d="M66 108c48 18 96 18 144 0M62 136c50 14 102 14 152 0M74 166c42 12 86 12 128 0M106 60c-14 46-14 96 0 142M138 54c-6 50-6 102 0 152M170 60c14 46 14 96 0 142"/></g><circle cx="232" cy="200" r="24" fill="#ffc94a"/><path d="M214 192c12-6 24-6 36 2M212 204c12 6 26 6 38-2M222 180c-4 14-4 28 4 42" fill="none" stroke="#e0a52a" stroke-width="2.5"/><path d="M210 206c-20 10-36 0-50 8" fill="none" stroke="#ffc94a" stroke-width="2.5"/>',
-  sum:'さくらんぼをモチーフに、茎と葉を3Dプリンタで、実を編み物で作った作品。',
+  sum:'さくらんぼ型スマホスタンド。',
   kind:'自主制作（個人）',
   purpose:[''],
   scope:['企画','設計','制作'],
   period:'',tools:'3Dプリンタ、CAD、編み物',
-  process:['異なる技法を掛け合わせることを意識した'],
-  result:['技法を掛け合わせると新しいものが生まれる、という実感を得た']}
+  process:['3Dプリンタと編み物を組み合わせて制作した','異なる技法を組み合わせると新しいものが生まれる'],
+  result:[]}
 ];
 /* ---------- research ---------- */
 const RES=[
@@ -322,10 +330,10 @@ const val=x=>Array.isArray(x)?ls(x):v(x);
 const toD=w=>w.secs?w:{...w,secs:[['目的・ターゲット',w.purpose],['工夫した点・プロセス',w.process],['成果',w.result]],side:[['制作区分・役割',w.kind],['担当範囲',w.scope],['制作期間',w.period],['使用ツール',w.tools]]};
 const openD=w0=>{
   const w=toD(w0);
-  dv.innerHTML=`<div class="dth${w.demo?' demo':''}${w.gallery?' multi':''}"${w.bg?` style="background:${esc(w.bg)}"`:''}><button class="x" type="button" aria-label="閉じる">×</button>${w.demo?'':w.gallery?[w.img,...w.gallery].map(u=>`<div class="gi"><img src="${esc(u)}" alt="${esc(w.title)}"></div>`).join(''):pic(w)}</div>
+  dv.innerHTML=`<div class="dth${w.demo?' demo':''}${w.gallery?' multi':''}"${w.bg?` style="background:${esc(w.bg)}"`:''}><button class="x" type="button" aria-label="閉じる">×</button>${w.demo?'':w.gallery?[w.img,...w.gallery].map(u=>`<div class="gi"><img src="${esc(u)}" alt="${esc(w.title)}"></div>`).join(''):pic(w.dimg?{...w,img:w.dimg}:w)}</div>
   <div class="db"><div class="dm"><span class="pill">${esc(w.cat)}</span><h3 id="dt">${esc(w.title)}</h3><p class="d">${esc(w.sum)}</p>${w.links?`<p class="lks">${w.links.map(([l,u])=>`<a class="lk" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join('')}</p>`:''}
   ${w.secs.filter(([,a])=>a&&a.length&&!(Array.isArray(a)&&a.every(x=>!x))).map(([h,a])=>`<h4>${esc(h)}</h4>${Array.isArray(a)?ls(a):`<p class="sp">${v(a)}</p>`}`).join('')}</div>
-  <dl>${w.side.filter(([,x])=>x&&x.length&&!(Array.isArray(x)&&x.every(y=>!y))).map(([l,x])=>`<div><dt>${esc(l)}</dt><dd>${val(x)}</dd></div>`).join('')}</dl></div>`;
+  <dl>${w.side.filter(([,x])=>x&&x.length&&!(Array.isArray(x)&&x.every(y=>!y))).map(([l,x])=>`<div><dt>${esc(l)}</dt><dd>${val(x)}</dd></div>`).join('')}</dl></div>${w.steps?`<div class="pr"><h4>制作過程</h4><div class="prg">${w.steps.map(([u,c],j)=>`<figure>${u?(u.endsWith('.mp4')?`<video src="${esc(u)}" poster="${esc(u.replace('.mp4','-poster.jpg'))}" muted loop playsinline autoplay controls preload="metadata"></video>`:`<img src="${esc(u)}" alt="${esc(c)}" loading="lazy">`):`<div class="ph0">写真 ${j+1}</div>`}<figcaption>${esc(c)}</figcaption></figure>`).join('')}</div></div>`:''}`;
   if(w.demo)dv.querySelector('.dth').appendChild(game);
   dv.querySelector('.x').addEventListener('click',()=>dlg.close());
   if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
