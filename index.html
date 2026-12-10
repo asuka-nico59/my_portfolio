@@ -298,25 +298,23 @@ const WORKS=[
 const RES=[
  {cat:'Theory',title:'振動現象の解析',meta:'Boolean Network×遺伝子',
   svg:'<g transform="translate(150 140) scale(.92)"><path d="M-62-62 Q0-96 62-62" fill="none" style="stroke:var(--act)" stroke-width="6"/><path d="M62-62 Q96 0 62 62" fill="none" style="stroke:var(--act)" stroke-width="6"/><path d="M62 62 Q0 96 -62 62" fill="none" style="stroke:var(--act)" stroke-width="6"/><path d="M-62 62 Q-96 0 -62-62" fill="none" style="stroke:var(--inh)" stroke-width="6"/><path d="M-78-44h32" style="stroke:var(--inh)" stroke-width="7" stroke-linecap="round"/><path d="M42-76l20 14-22 8z" style="fill:var(--act)"/><path d="M76 42l-14 20-8-22z" style="fill:var(--act)"/><path d="M-42 76l-20-14 22-8z" style="fill:var(--act)"/><g font-family="Space Grotesk" font-weight="700" font-size="20" text-anchor="middle"><circle cx="-62" cy="-62" r="27" style="fill:var(--act)"/><text x="-62" y="-55" fill="#fff">x1</text><circle cx="62" cy="-62" r="27" fill="#fff" style="stroke:var(--act)" stroke-width="4"/><text x="62" y="-55" style="fill:var(--act)">x2</text><circle cx="62" cy="62" r="27" style="fill:var(--act)"/><text x="62" y="69" fill="#fff">x3</text><circle cx="-62" cy="62" r="27" fill="#fff" style="stroke:var(--act)" stroke-width="4"/><text x="-62" y="69" style="fill:var(--act)">x4</text></g></g>',
-  sum:'ネットワークの形（構造）だけから、状態が必ず振動し続けるかどうかを判定できる条件を導いた研究。',
-  secs:[['背景・目的',['遺伝子の制御や人どうしの影響は、要素が「活性化」と「抑制」で影響し合うネットワークとして表せる','先行研究の条件は、サボテングラフという特殊な構造に限られていた','構造だけから振動を判定できる条件を、より一般的なネットワークへ広げる']],
-   ['成果',['任意の強連結グラフに拡張し、必要十分条件を証明した：強連結Boolean Networkが構造的に振動する ⇔ すべてのシンプルサイクルに奇数個の抑制辺が含まれる','学会で口頭発表','日本語論文を執筆中で、論文誌への投稿をめざしている']],
-   ['プロセス',['まず強連結level-2グラフへの拡張を示して報告し（2025年8月）、その後、任意の強連結グラフへ一般化した','初めての口頭発表では質疑にうまく答えられなかった。論理構成を組み直し、想定質問を約20個準備して臨んだ次の発表では質疑に答えきり、共同研究の声がかかった']],
-   ['今後',['この条件の判定が多項式時間で解けるかを調べる','入力・出力をもつネットワークでも条件が成り立つかを検討する']]],
-  side:[['区分','修士研究（指導教員：早水桃子 准教授）'],['期間','学部〜現在'],['手法',['グラフ理論','離散数学（証明）']],['使用ツール','LaTeX']]},
+  sum:'Boolean Networkのグラフ構造から状態が振動するかを判定できる手法を導いた研究。',
+  secs:[['背景・目的',['Boolean Networkは「遺伝子が発現する・しない」、「人が行動する・しない」などのように2つの要素が互いに影響し合い、時間とともに状態が変化する現象をモデル化できる','生物の体内時計や細胞周期などの現象は周期的な状態を繰り返すため「振動している」と定義できる。','従来の手法では、Boolean Networkでモデル化した現象が振動するかを判定するのに多大な計算時間が必要である','構造のみから判定する効率的な手法が必要']],
+   ['成果',['構造のみから効率的に判定する手法を提案し、理論的に証明した','学会で口頭発表をした']]],
+  side:[['区分','理論研究\n4人との共同研究'],['期間','学部4年'],['手法',['グラフ理論','離散数学']],['使用ツール','Python、LaTeX']]},
  {cat:'Application',title:'感染症シミュレーション',meta:'Boolean Network×感染症',
   svg:'<g id="ag">'+Array.from({length:36},(_,k)=>{const x=66+(k%6)*34,y=66+Math.floor(k/6)*32,t=[0,0,1,0,2,0,0,2,0,1,0,0,2,0,0,0,1,2,0,1,0,0,2,0,0,0,2,0,1,0,2,0,0,0,0,1][k];return t===1?`<circle cx="${x}" cy="${y}" r="12" style="fill:var(--inh)"/>`:t===2?`<circle cx="${x}" cy="${y}" r="12" style="fill:var(--act)"/><path d="M${x-5} ${y}l4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`:`<circle cx="${x}" cy="${y}" r="11" fill="#fff" style="stroke:var(--sub)" stroke-width="2"/>`}).join('')+'</g>',
   sum:'誤りを含む一部の検査データから一人ひとりの感染状態を推定する手法に、ワクチン接種の情報を組み込んだ研究。',
   secs:[['背景・目的',['Cator らの状態空間エージェントベースモデル（ブール・カルマンフィルタ）は、ワクチン接種を考慮していない','接種によって感染しやすさが人ごとに違う集団でも、感染状態を正しく追えるかを確かめる','最終的には、検査戦略の立案につなげることをめざす']],
-   ['手法',['接種状況は既知の情報（フィルタへの入力）として扱った','ワクチンの効果は、接種した人の「1回の接触で感染する確率」だけを下げる形でモデル化','論文のJAXコードを改変し、エージェント数30で実装','小規模な大学・大規模流行・検査率10%の設定で、ワクチン有効率0.5・接種率50%の場合と接種なしの場合を比較']],
+   ['手法',['接種状況は既知の情報（フィルタへの入力）として扱った','ワクチンの効果は、接種した人の「1回の接触で感染する確率」だけを下げる形でモデル化','小規模な大学・大規模流行・検査率10%の設定で、ワクチン有効率0.5・接種率50%の場合と接種なしの場合を比較']],
    ['成果',['数理生物学 夏の学校（2026年9〜10月）でポスター発表','Boolean Networkへの関心が多く集まり、生態学×Boolean Networkという新しい方向性を得た','発表をきっかけに、感染症の研究者と実データを使った共同研究の話が進んでいる']],
    ['今後',['人工データ（100人未満）で手法の性質をつかんでから、実データに適用する','自分の振動性の研究との理論的なつながりを探る']]],
-  side:[['区分','応用研究（個人）'],['期間','2026年〜'],['手法',['状態空間モデル','粒子フィルタ','エージェントベースモデル']],['使用ツール',['Python','JAX']]]},
+  side:[['区分','応用研究（個人）'],['期間','修士1年〜'],['手法',['状態空間モデル','粒子フィルタ','エージェントベースモデル']],['使用ツール',['Python','JAX']]]},
  {cat:'Application',title:'行動や心理の視覚化',meta:'Boolean Network×人',
   svg:'<g font-family="Zen Kaku Gothic New" font-weight="700" font-size="17" text-anchor="middle"><path d="M98 92 Q150 52 202 92" fill="none" style="stroke:var(--act)" stroke-width="4"/><path d="M196 82l10 12-15 2z" style="fill:var(--act)"/><path d="M210 132 Q190 196 150 196" fill="none" style="stroke:var(--act)" stroke-width="4"/><path d="M158 188l-12 8 12 6z" style="fill:var(--act)"/><path d="M100 196 Q60 170 78 128" fill="none" style="stroke:var(--inh)" stroke-width="4"/><path d="M66 132h24" style="stroke:var(--inh)" stroke-width="5" stroke-linecap="round"/><circle cx="80" cy="110" r="32" style="fill:var(--act)"/><text x="80" y="116" fill="#fff">不安</text><circle cx="220" cy="110" r="32" fill="#ffc94a"/><text x="220" y="116" fill="#22242c">安心</text><circle cx="125" cy="200" r="32" style="fill:var(--inh)"/><text x="125" y="206" fill="#fff">行動</text></g>',
-  sum:'人の関係や行動のデータから状態の遷移を見えるようにし、集団の行動変容を促す制御戦略につなげる研究。',
-  secs:[['背景・目的',['人の気持ちや行動の変化は目に見えにくく、言葉にも表れにくい','集団の行動変容や感情の遷移をBoolean Networkでモデル化し、制御戦略を提案する']],['手法',['多層ネットワークのコミュニティ検出（GenLouvain）','多層Boolean Networkの解析']],['成果',['']],['今後',['']]],
-  side:[['区分','研究テーマ'],['期間'],['使用ツール',['Python','GenLouvain']]]}
+  sum:'人の関係や行動のデータから状態の遷移を視覚化し、行動に関する制御戦略につなげる研究。',
+  secs:[['背景・目的',['人の気持ちや行動の変化は目に見えにくく、言葉にも表れにくい','集団の行動変容や感情の遷移をBoolean Networkでモデル化し、制御戦略を提案する']],['手法',['多層Boolean Networkの解析']],['成果',['']],['今後',['']]],
+  side:[['区分','応用研究（個人）'],['期間'],['使用ツール','R、Python']]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pic=w=>w.img?`<img src="${esc(w.img)}" alt="${esc(w.title)}" loading="lazy"${w.fit?' class="fit"':''}>`:`<svg viewBox="0 0 300 262" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${w.svg}</svg>`;
